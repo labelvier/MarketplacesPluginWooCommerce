@@ -35,6 +35,13 @@ class BaseController
         $this->twig->addFunction(new TwigFunction('__', function (string $text, array $parameters = []) {
             return __(sprintf($text, ...$parameters), TranslationHelper::getTextDomain());
         }));
+        // CSRF protection: expose WordPress nonce helpers to the templates.
+        $this->twig->addFunction(new TwigFunction('wp_nonce_field', function (string $action) {
+            return wp_nonce_field($action, '_wpnonce', true, false);
+        }, ['is_safe' => ['html']]));
+        $this->twig->addFunction(new TwigFunction('wp_create_nonce', function (string $action) {
+            return wp_create_nonce($action);
+        }));
 
         $this->messagesContainer = new SessionMessageHelper();
     }
