@@ -8,6 +8,7 @@
     {% include 'message.html.twig' %}
 
     <form method="POST">
+        {{ wp_nonce_field('ec_save_connection') }}
         <input type="hidden" name="connection_id" value="{{ formData.getConnectionId() }}"/>
 
         <h2 class="title">{{ __('General settings') }}</h2>

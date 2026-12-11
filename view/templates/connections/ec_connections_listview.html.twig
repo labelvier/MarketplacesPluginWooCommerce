@@ -34,7 +34,7 @@
                                 <a href="{{ url }}&edit&connection_id={{ conn.connection_id }}">{{ __('Edit') }}</a> |
                             </span>
                             <span class="trash">
-                                <a href="{{ url }}&delete&connection_id={{ conn.connection_id }}" onclick="return confirm('{{ __('Are you sure you want to delete this connection?') }}')">{{ __('Delete') }}</a>
+                                <a href="{{ url }}&delete&connection_id={{ conn.connection_id }}&_wpnonce={{ wp_create_nonce('ec_delete_connection_' ~ conn.connection_id) }}" onclick="return confirm('{{ __('Are you sure you want to delete this connection?') }}')">{{ __('Delete') }}</a>
                             </span>
                         </div>
                     </td>

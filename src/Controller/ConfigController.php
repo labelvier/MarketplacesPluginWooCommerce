@@ -32,6 +32,10 @@ class ConfigController extends ConfigContainer implements ControllerInterface
         ]);
 
         if ($_POST) {
+            if (!current_user_can('manage_options')) {
+                wp_die(TranslationHelper::translate('You are not allowed to perform this action.'));
+            }
+            check_admin_referer('ec_save_settings');
             $this->setConfiguration();
         }
     }

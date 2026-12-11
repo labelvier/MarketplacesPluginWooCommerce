@@ -4,6 +4,7 @@
     {% include 'message.html.twig' %}
 
     <form method="POST">
+        {{ wp_nonce_field('ec_save_settings') }}
         {% for category, optionValue in options %}
             <h2 class="title">{{ category }}</h2>
                 <table class="form-table">

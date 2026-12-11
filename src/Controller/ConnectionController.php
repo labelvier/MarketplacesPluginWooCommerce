@@ -42,7 +42,12 @@ class ConnectionController extends BaseController implements ControllerInterface
         switch (true) {
             // Delete connection
             case isset($_REQUEST['delete']) && isset($_REQUEST['connection_id']):
-                $this->connectionRepo->deleteConnection(intval($_GET['connection_id']));
+                $connectionId = intval($_REQUEST['connection_id']);
+                if (!current_user_can('manage_options')) {
+                    wp_die(TranslationHelper::translate('You are not allowed to perform this action.'));
+                }
+                check_admin_referer('ec_delete_connection_' . $connectionId);
+                $this->connectionRepo->deleteConnection($connectionId);
                 $this->messagesContainer->addNotice(TranslationHelper::translate('Connection deleted successfully.'));
                 wp_redirect($this->url);
                 exit();
@@ -86,6 +91,10 @@ class ConnectionController extends BaseController implements ControllerInterface
     protected function showConnectionPage(int $connectionId = 0)
     {
         if (isset($_POST['connection_submit'])) {
+            if (!current_user_can('manage_options')) {
+                wp_die(TranslationHelper::translate('You are not allowed to perform this action.'));
+            }
+            check_admin_referer('ec_save_connection');
             // Note that empty/unchecked checkbox values are not included in the POST parameters.
             // So we have to explicitly set missing checkboxes values to empty values.
             $configurationKeys = array_keys((new ConnectionResource())->toArray());
